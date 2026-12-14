@@ -160,6 +160,32 @@ When generating the client code you need to change the defaults as well to use t
 - `serializer`: `io.kiota.serialization.json.JsonSerializationWriterFactory`
 - `deserializer`: `io.kiota.serialization.json.JsonParseNodeFactory`
 
+### Serialization Jackson 3
+
+This is the [Jackson 3](https://github.com/FasterXML/jackson) (`tools.jackson`) flavour of the Json serialization/deserialization implementation, it requires Java 17 or newer.
+Quarkus 4 moved to Jackson 3, so Quarkus users on Quarkus 4 need to use this one instead of `kiota-serialization-jackson`.
+
+To use it, add the following dependency to your project:
+
+```xml
+<dependency>
+  <groupId>io.kiota</groupId>
+  <artifactId>kiota-serialization-jackson3</artifactId>
+  <version>VERSION</version>
+</dependency>
+```
+
+Make sure to remove from the classpath the default implementation `com.microsoft.kiota:microsoft-kiota-serialization-json`.
+When generating the client code you need to change the defaults as well to use the provided implementations:
+
+- `serializer`: `io.kiota.serialization.json3.JsonSerializationWriterFactory`
+- `deserializer`: `io.kiota.serialization.json3.JsonParseNodeFactory`
+
+On Quarkus 4 (Java 21) use `kiota-serialization-jackson3-quarkus` instead, the factories are CDI beans backed by the `ObjectMapper` of `quarkus-jackson`:
+
+- `serializer`: `io.kiota.serialization.json3.quarkus.JsonSerializationWriterFactory`
+- `deserializer`: `io.kiota.serialization.json3.quarkus.JsonParseNodeFactory`
+
 ### Http Vert.X
 
 This is a `RequestAdapter` implementation based on the [Vert.X Web Client](https://vertx.io/docs/vertx-web-client/java/).
