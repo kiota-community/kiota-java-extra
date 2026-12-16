@@ -20,6 +20,7 @@
     <module>http-jdk</module>
     <module>http-vertx</module>
     <module>serialization-jackson</module>
+    <module>serialization-jackson3</module>
   </modules>
 
 </project>
