@@ -4,3 +4,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Quarkus majors break the Jackson 2 modules, Quarkus 4 lives in serialization-jackson3
+      - dependency-name: "io.quarkus:*"
+        update-types: ["version-update:semver-major"]
